@@ -66,7 +66,7 @@ export default async function AdminDashboardPage() {
     supabase.from("kendaraan").select("*", { count: "exact", head: true }),
     supabase.from("instruktur").select("*", { count: "exact", head: true }),
     supabase
-      .from("slot_template")
+      .from("slot")
       .select("*", { count: "exact", head: true })
       .eq("status_aktif", true),
   ]);

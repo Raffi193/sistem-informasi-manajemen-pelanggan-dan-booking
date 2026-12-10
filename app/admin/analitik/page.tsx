@@ -50,13 +50,13 @@ export default async function AnalyticsPage({
     ? supabase
         .from("booking")
         .select(
-          "tgl_booking,status,tanggal_latihan,paket_id,slot_template_id",
+          "tgl_booking,status,tanggal_latihan,paket_id,slot_id",
         )
         .gte("tgl_booking", startIso)
     : supabase
         .from("booking")
         .select(
-          "tgl_booking,status,tanggal_latihan,paket_id,slot_template_id",
+          "tgl_booking,status,tanggal_latihan,paket_id,slot_id",
         );
 
   const customersQuery = startIso
@@ -72,7 +72,7 @@ export default async function AnalyticsPage({
       customersQuery,
       supabase.from("paket").select("id,nama"),
       supabase
-        .from("slot_template")
+        .from("slot")
         .select("id,jam_mulai,jam_selesai"),
     ]);
 

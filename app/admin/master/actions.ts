@@ -523,7 +523,7 @@ export async function saveSlotTemplateAction(
   const jamSelesaiValue = jamSelesai as string;
 
   let duplicateQuery = supabase
-    .from("slot_template")
+    .from("slot")
     .select("id")
     .eq("jam_mulai", jamMulaiValue)
     .eq("jam_selesai", jamSelesaiValue);
@@ -564,8 +564,8 @@ export async function saveSlotTemplateAction(
   };
 
   const query = isEdit
-    ? supabase.from("slot_template").update(payload).eq("id", id)
-    : supabase.from("slot_template").insert({ ...payload, urutan: 0 });
+    ? supabase.from("slot").update(payload).eq("id", id)
+    : supabase.from("slot").insert(payload);
   const { data: saved, error } = await query.select("id").maybeSingle();
 
   if (error) {
@@ -614,7 +614,7 @@ export async function deleteSlotTemplateAction(
   const { count, error: countError } = await supabase
     .from("booking")
     .select("id", { count: "exact", head: true })
-    .eq("slot_template_id", id);
+    .eq("slot_id", id);
 
   if (countError) {
     console.error(
@@ -633,7 +633,7 @@ export async function deleteSlotTemplateAction(
     );
   }
 
-  const { error } = await supabase.from("slot_template").delete().eq("id", id);
+  const { error } = await supabase.from("slot").delete().eq("id", id);
 
   if (error) {
     console.error("deleteSlotTemplateAction gagal:", error.message);

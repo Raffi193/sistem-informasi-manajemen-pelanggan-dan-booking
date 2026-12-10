@@ -22,8 +22,7 @@ type Paket = {
 };
 
 type JadwalSlot = {
-  slot_template_id: string;
-  urutan: number;
+  slot_id: string;
   jam_mulai: string;
   jam_selesai: string;
   kapasitas: number;
@@ -51,7 +50,7 @@ export default function BookingPage() {
   const [paketList, setPaketList] = useState<Paket[]>([]);
   const [jadwalList, setJadwalList] = useState<JadwalSlot[]>([]);
   const [paketId, setPaketId] = useState("");
-  const [slotTemplateId, setSlotTemplateId] = useState("");
+  const [slotId, setSlotId] = useState("");
   const [tanggal, setTanggal] = useState("");
   const [today, setToday] = useState("");
   const [nama, setNama] = useState("");
@@ -69,7 +68,7 @@ export default function BookingPage() {
 
   const selectedPaket = paketList.find((p) => p.id === paketId) ?? null;
   const selectedJadwal =
-    jadwalList.find((item) => item.slot_template_id === slotTemplateId) ?? null;
+    jadwalList.find((item) => item.slot_id === slotId) ?? null;
   const biayaTambahan = selectedJadwal?.biaya_tambahan ?? 0;
   const totalBiaya = (selectedPaket?.harga ?? 0) + biayaTambahan;
 
@@ -131,7 +130,7 @@ export default function BookingPage() {
       setHint("Pilih salah satu paket terlebih dahulu.");
       return;
     }
-    if (step === 2 && (!slotTemplateId || !selectedJadwal?.tersedia)) {
+    if (step === 2 && (!slotId || !selectedJadwal?.tersedia)) {
       setHint("Pilih salah satu jam yang masih tersedia.");
       return;
     }
@@ -179,7 +178,7 @@ export default function BookingPage() {
           tanggal_lahir: tanggalLahir,
           alamat: alamat.trim(),
           paket_id: paketId,
-          slot_template_id: slotTemplateId,
+          slot_id: slotId,
           tanggal_latihan: tanggal,
         }),
       });
@@ -517,7 +516,7 @@ export default function BookingPage() {
                 onChange={(e) => {
                   const value = e.target.value;
                   setTanggal(value);
-                  setSlotTemplateId("");
+                  setSlotId("");
                   setJadwalList([]);
                   setLoadingSlot(Boolean(value));
                 }}
@@ -540,14 +539,14 @@ export default function BookingPage() {
             ) : (
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {jadwalList.map((item, index) => {
-                  const selected = slotTemplateId === item.slot_template_id;
+                  const selected = slotId === item.slot_id;
                   return (
                     <button
-                      key={item.slot_template_id}
+                      key={item.slot_id}
                       type="button"
                       onClick={() => {
                         if (!item.tersedia) return;
-                        setSlotTemplateId(item.slot_template_id);
+                        setSlotId(item.slot_id);
                         setHint(null);
                       }}
                       disabled={!item.tersedia}

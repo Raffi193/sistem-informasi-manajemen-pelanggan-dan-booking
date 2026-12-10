@@ -1,3 +1,7 @@
+// Catatan: script ini historis untuk memindahkan data dari project lama yang
+// masih memakai skema sebelum migrasi 0012/0013. Skema saat ini memakai tabel
+// `slot` dan kolom `booking.slot_id`, jadi script ini tidak boleh dijalankan
+// ulang tanpa menyesuaikan pemetaan tabel/kolomnya.
 import "./load-migration-env.mjs";
 import { createClient } from "@supabase/supabase-js";
 

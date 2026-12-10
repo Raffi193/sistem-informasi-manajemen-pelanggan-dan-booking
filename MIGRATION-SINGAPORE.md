@@ -29,7 +29,13 @@ Buka SQL Editor project baru, lalu jalankan berurutan:
 0009_remove_no_show.sql
 0010_admin_rls.sql
 0011_booking_night_surcharge.sql
+0012_rename_slot_template_to_slot.sql
+0013_cleanup_slot_naming.sql
 ```
+
+> Script `migrate-data-to-singapore.mjs` bersifat historis untuk memindahkan data
+> dari project lama yang masih memakai skema sebelum 0012/0013. Untuk project
+> baru dari nol, isi master data lewat dashboard atau seed, bukan script tersebut.
 
 ## 3. Set environment variable untuk script
 

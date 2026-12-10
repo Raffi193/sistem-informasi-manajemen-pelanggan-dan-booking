@@ -55,7 +55,7 @@ export type AnalyticsBooking = {
   status: string;
   tanggal_latihan: string | null;
   paket_id: string | null;
-  slot_template_id: string | null;
+  slot_id: string | null;
 };
 
 export type AnalyticsCustomer = {
@@ -355,13 +355,13 @@ export function buildHourPopularity(
   const counts = new Map<string, number>();
 
   for (const booking of bookings) {
-    if (!isCountedBooking(booking.status) || !booking.slot_template_id) {
+    if (!isCountedBooking(booking.status) || !booking.slot_id) {
       continue;
     }
 
     counts.set(
-      booking.slot_template_id,
-      (counts.get(booking.slot_template_id) ?? 0) + 1,
+      booking.slot_id,
+      (counts.get(booking.slot_id) ?? 0) + 1,
     );
   }
 

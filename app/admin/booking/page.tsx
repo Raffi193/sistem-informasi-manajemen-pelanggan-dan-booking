@@ -41,7 +41,7 @@ type BookingRow = {
     tanggal_lahir: string | null;
   }>;
   paket: Embed<{ nama: string; harga: number }>;
-  slot_template: Embed<{ jam_mulai: string; jam_selesai: string }>;
+  slot: Embed<{ jam_mulai: string; jam_selesai: string }>;
   pembayaran: PaymentRow[] | PaymentRow | null;
 };
 
@@ -92,7 +92,7 @@ export default async function AdminBookingPage({
       catatan,
       customer:customer_id (nama, no_wa, tanggal_lahir),
       paket:paket_id (nama, harga),
-      slot_template:slot_template_id (jam_mulai, jam_selesai),
+      slot:slot_id (jam_mulai, jam_selesai),
       pembayaran (id, jenis, jumlah, bukti_file, status_verifikasi, created_at)
     `,
     )
@@ -216,7 +216,7 @@ export default async function AdminBookingPage({
         {filtered.map((booking) => {
           const customer = one(booking.customer);
           const paket = one(booking.paket);
-          const jadwal = one(booking.slot_template);
+          const jadwal = one(booking.slot);
           const payment = latestPayment(booking.pembayaran);
           const umur = calculateAge(customer?.tanggal_lahir);
           const proofPath = payment?.bukti_file ?? null;

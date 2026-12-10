@@ -35,8 +35,8 @@ export default async function MasterDataPage() {
         .select("id,nama,no_wa,foto_url,sertifikat_url,status_aktif")
         .order("nama", { ascending: true }),
       supabase
-        .from("slot_template")
-        .select("id,urutan,jam_mulai,jam_selesai,kapasitas,status_aktif")
+        .from("slot")
+        .select("id,jam_mulai,jam_selesai,kapasitas,status_aktif")
         .order("jam_mulai", { ascending: true })
         .order("jam_selesai", { ascending: true }),
     ]);

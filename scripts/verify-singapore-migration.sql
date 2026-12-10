@@ -32,6 +32,40 @@ select
       and column_name = 'sisa_jam'
   ) as has_sisa_jam;
 
+-- 3b. Nama kolom jadwal final: slot_id ada, slot_template_id hilang.
+select
+  exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'booking'
+      and column_name = 'slot_id'
+  ) as has_slot_id,
+  exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'booking'
+      and column_name = 'slot_template_id'
+  ) as has_slot_template_id;
+
+-- 3c. Kolom yang sudah dibersihkan harus tidak ada.
+select
+  exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'slot'
+      and column_name = 'urutan'
+  ) as has_slot_urutan,
+  exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'pembayaran'
+      and column_name = 'metode'
+  ) as has_pembayaran_metode;
+
 -- 4. Constraint jadwal booking.
 select conname, pg_get_constraintdef(oid) as definition
 from pg_constraint
@@ -47,7 +81,6 @@ where relnamespace = 'public'::regnamespace
     'kendaraan',
     'instruktur',
     'slot',
-    'slot_template',
     'customer',
     'booking',
     'pembayaran',
@@ -113,8 +146,6 @@ union all
 select 'instruktur', count(*) from public.instruktur
 union all
 select 'slot', count(*) from public.slot
-union all
-select 'slot_template', count(*) from public.slot_template
 union all
 select 'customer', count(*) from public.customer
 union all

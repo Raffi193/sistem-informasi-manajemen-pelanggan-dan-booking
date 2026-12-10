@@ -47,7 +47,6 @@ export type InstrukturRow = {
 
 export type SlotTemplateRow = {
   id: string;
-  urutan: number;
   jam_mulai: string;
   jam_selesai: string;
   kapasitas: number;

@@ -36,7 +36,6 @@ const tables = [
   "booking",
   "pembayaran",
   "follow_up",
-  "slot_template",
 ];
 
 async function main() {

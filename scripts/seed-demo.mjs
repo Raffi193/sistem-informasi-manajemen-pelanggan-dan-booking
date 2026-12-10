@@ -159,8 +159,8 @@ async function main() {
   if (!packages?.length) fail("Tidak ada paket aktif untuk dipakai seed.");
 
   const { data: templates, error: templatesError } = await supabase
-    .from("slot_template")
-    .select("id,jam_mulai,jam_selesai,urutan")
+    .from("slot")
+    .select("id,jam_mulai,jam_selesai")
     .eq("status_aktif", true)
     .order("jam_mulai", { ascending: true });
 
@@ -253,7 +253,7 @@ async function main() {
       status,
       bookingDate,
       tanggal_latihan: reserved.tanggalLatihan,
-      slot_template_id: usableTemplates[reserved.slotIndex].id,
+      slot_id: usableTemplates[reserved.slotIndex].id,
     });
   }
 
@@ -273,7 +273,7 @@ async function main() {
   );
 
   const bookings = bookingDrafts.map((draft) => {
-    const template = templateById.get(draft.slot_template_id);
+    const template = templateById.get(draft.slot_id);
     const biayaTambahan =
       template && template.jam_mulai.slice(0, 5) >= "18:00" ? 20000 : 0;
 
@@ -281,7 +281,7 @@ async function main() {
       kode_booking: draft.kode_booking,
       customer_id: customerIdByWa.get(draft.no_wa),
       paket_id: draft.paket.id,
-      slot_template_id: draft.slot_template_id,
+      slot_id: draft.slot_id,
       tanggal_latihan: draft.tanggal_latihan,
       status: draft.status,
       biaya_tambahan: biayaTambahan,
@@ -313,7 +313,6 @@ async function main() {
         booking_id: booking.id,
         jenis: "dp",
         jumlah: dp,
-        metode: "transfer",
         bukti_file: null,
         status_verifikasi: "menunggu",
         created_at: createdAt,
@@ -325,7 +324,6 @@ async function main() {
         booking_id: booking.id,
         jenis: "dp",
         jumlah: dp,
-        metode: "transfer",
         bukti_file: null,
         status_verifikasi: "terverifikasi",
         created_at: createdAt,
@@ -338,7 +336,6 @@ async function main() {
           booking_id: booking.id,
           jenis: "dp",
           jumlah: dp,
-          metode: "transfer",
           bukti_file: null,
           status_verifikasi: "terverifikasi",
           created_at: createdAt,
@@ -347,7 +344,6 @@ async function main() {
           booking_id: booking.id,
           jenis: "pelunasan",
           jumlah: harga - dp,
-          metode: "transfer",
           bukti_file: null,
           status_verifikasi: "terverifikasi",
           created_at: new Date(

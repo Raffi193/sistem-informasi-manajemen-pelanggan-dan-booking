@@ -67,7 +67,7 @@ export async function verifyBookingAction(formData: FormData) {
 
   const { data: booking } = await supabase
     .from("booking")
-    .select("id,status,slot_template_id,tanggal_latihan,customer_id")
+    .select("id,status,slot_id,tanggal_latihan,customer_id")
     .eq("id", bookingId)
     .maybeSingle();
 
@@ -93,11 +93,11 @@ export async function verifyBookingAction(formData: FormData) {
   } else {
     // Simpan informasi jadwal asal di catatan agar riwayat tetap terbaca.
     let catatan = "Ditolak admin.";
-    if (booking.slot_template_id && booking.tanggal_latihan) {
+    if (booking.slot_id && booking.tanggal_latihan) {
       const { data: jadwal } = await supabase
-        .from("slot_template")
+        .from("slot")
         .select("jam_mulai,jam_selesai")
-        .eq("id", booking.slot_template_id)
+        .eq("id", booking.slot_id)
         .maybeSingle();
 
       if (jadwal) {

@@ -39,7 +39,7 @@ type BookingRow = {
   tanggal_latihan: string | null;
   catatan: string | null;
   paket: Embed<{ nama: string; harga: number }>;
-  slot_template: Embed<{ jam_mulai: string; jam_selesai: string }>;
+  slot: Embed<{ jam_mulai: string; jam_selesai: string }>;
 };
 
 type FollowUpRow = {
@@ -72,7 +72,7 @@ export default async function CustomerDetailPage({
     supabase
       .from("booking")
       .select(
-        "id,kode_booking,status,tgl_booking,tanggal_latihan,catatan,paket:paket_id(nama,harga),slot_template:slot_template_id(jam_mulai,jam_selesai)",
+        "id,kode_booking,status,tgl_booking,tanggal_latihan,catatan,paket:paket_id(nama,harga),slot:slot_id(jam_mulai,jam_selesai)",
       )
       .eq("customer_id", id)
       .order("tgl_booking", { ascending: false }),
@@ -278,7 +278,7 @@ export default async function CustomerDetailPage({
               <div className="divide-y divide-border md:hidden">
                 {bookings.map((booking) => {
                   const paket = one(booking.paket);
-                  const jadwal = one(booking.slot_template);
+                  const jadwal = one(booking.slot);
 
                   return (
                     <div key={booking.id} className="p-4">
@@ -319,7 +319,7 @@ export default async function CustomerDetailPage({
                   <tbody className="divide-y divide-border">
                     {bookings.map((booking) => {
                       const paket = one(booking.paket);
-                      const jadwal = one(booking.slot_template);
+                      const jadwal = one(booking.slot);
 
                       return (
                         <tr key={booking.id}>

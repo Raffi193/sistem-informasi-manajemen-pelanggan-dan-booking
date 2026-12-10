@@ -17,14 +17,14 @@ const supabase = createClient(url, env.SUPABASE_SERVICE_ROLE_KEY, {
 });
 
 const templates = [
-  { urutan: 1, jam_mulai: "08:00", jam_selesai: "10:00", kapasitas: 4 },
-  { urutan: 2, jam_mulai: "10:00", jam_selesai: "12:00", kapasitas: 4 },
-  { urutan: 3, jam_mulai: "12:00", jam_selesai: "14:00", kapasitas: 4 },
-  { urutan: 4, jam_mulai: "14:00", jam_selesai: "16:00", kapasitas: 4 },
-  { urutan: 5, jam_mulai: "16:00", jam_selesai: "18:00", kapasitas: 4 },
+  { jam_mulai: "08:00", jam_selesai: "10:00", kapasitas: 4 },
+  { jam_mulai: "10:00", jam_selesai: "12:00", kapasitas: 4 },
+  { jam_mulai: "12:00", jam_selesai: "14:00", kapasitas: 4 },
+  { jam_mulai: "14:00", jam_selesai: "16:00", kapasitas: 4 },
+  { jam_mulai: "16:00", jam_selesai: "18:00", kapasitas: 4 },
 ];
 
-const { error } = await supabase.from("slot_template").upsert(templates, {
+const { error } = await supabase.from("slot").upsert(templates, {
   onConflict: "jam_mulai,jam_selesai",
   ignoreDuplicates: true,
 });

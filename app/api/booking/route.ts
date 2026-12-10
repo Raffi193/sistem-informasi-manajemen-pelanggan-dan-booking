@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   const tanggalLahir = String(input.tanggal_lahir ?? "").trim();
   const alamat = String(input.alamat ?? "").trim();
   const paketId = String(input.paket_id ?? "").trim();
-  const slotTemplateId = String(input.slot_template_id ?? "").trim();
+  const slotId = String(input.slot_id ?? "").trim();
   const tanggalLatihan = String(input.tanggal_latihan ?? "").trim();
   const today = todayInJakarta();
 
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   if (!alamat || alamat.length > 500) {
     return fail("Alamat wajib diisi dan maksimal 500 karakter.");
   }
-  if (!UUID_RE.test(paketId) || !UUID_RE.test(slotTemplateId)) {
+  if (!UUID_RE.test(paketId) || !UUID_RE.test(slotId)) {
     return fail("Paket atau jadwal tidak valid.");
   }
   if (!isValidDateInput(tanggalLatihan) || tanggalLatihan < today) {
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     p_tanggal_lahir: tanggalLahir,
     p_alamat: alamat,
     p_paket_id: paketId,
-    p_slot_template_id: slotTemplateId,
+    p_slot_id: slotId,
     p_tanggal_latihan: tanggalLatihan,
   });
 
