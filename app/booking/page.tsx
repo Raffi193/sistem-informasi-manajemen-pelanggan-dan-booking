@@ -347,12 +347,6 @@ export default function BookingPage() {
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
-                href="/status"
-                className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Cek Status Booking
-              </Link>
-              <Link
                 href="/"
                 className="rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary"
               >
