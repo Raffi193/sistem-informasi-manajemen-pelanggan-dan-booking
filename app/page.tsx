@@ -113,7 +113,7 @@ export default async function Home() {
           />
           <div className="mx-auto max-w-4xl px-6 pb-14 pt-20 text-center md:pt-34">
             <h1 className="font-display text-3xl font-medium leading-[1.14] tracking-tight text-foreground sm:text-5xl md:text-7xl">
-              <TextReveal text="Kursus mengemudi di Palembang jadi" />
+              <TextReveal text="Kursus mengemudi jadi" />
               <span className="block text-primary">
                 <TextReveal text="lebih mudah" delay={220} />
               </span>
